@@ -4,7 +4,7 @@
 
 基本都是一个路子：**动手之前，先检查一下**。让智能体调用工具之前、放行一条命令之前、解压一个包之前、把文件发出去之前、打印一个外壳之前——先看一眼，心里有底再动手。每个工具只干一件事，不贪大，文档中英文都有，随便用。
 
-现在手上有这五个：
+现在手上有这些：
 
 | 项目 | 干嘛的 |
 |---|---|
@@ -13,6 +13,7 @@
 | [sendvet](https://github.com/xiaoyuzhou21/sendvet) | 文件发出去之前先体检一下，看看有没有藏着的东西。只告诉你藏在哪，不把敏感内容念出来。 |
 | [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | 解压之前先看看包里有没有猫腻：路径穿越、链接逃逸、解压炸弹、文件名乱码。报了「没问题」也不等于绝对安全，这点得说清。 |
 | [enclofit](https://github.com/xiaoyuzhou21/enclofit) | 填几个参数就生成电子外壳的模型文件，底盒加上盖，还附一份验收报告。切片验证过了，但还没真打印过，谁打了记得告诉我效果。 |
+| [descfit](https://github.com/xiaoyuzhou21/descfit) | 装了技能/MCP 却不触发？离线模拟智能体实际看到的技能清单，看哪些描述被截断、只剩名字，触发词掉在哪，MCP 每轮又烧多少 token。配置里的密钥一律不回显。 |
 
 用着哪儿不对劲，欢迎去对应仓库提问题，尤其是误报、漏报这种真实反馈——那对我最有用。慢慢来，一点点把东西做好。
 
@@ -29,5 +30,6 @@ I make small, handy tools for the AI era — several lines at once, slowly build
 | [sendvet](https://github.com/xiaoyuzhou21/sendvet) | Read-only check for hidden content in Office files before you send — reports locations, never echoes sensitive values. |
 | [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | Vets ZIP/TAR archives before extraction: path traversal, escaping links, zip bombs, GBK mojibake. "ok" is not a safety guarantee. |
 | [enclofit](https://github.com/xiaoyuzhou21/enclofit) | Parametric electronics enclosure generator: JSON in, STL base + lid and an acceptance report out. Slice-verified, not yet physically printed. |
+| [descfit](https://github.com/xiaoyuzhou21/descfit) | Installed a skill/MCP but it never triggers? Offline simulator of the listing Claude Code / Codex actually see: truncated/name-only/omitted descriptions, lost trigger words, MCP token bill. Config secrets are never echoed. |
 
 Issues and real-world reports welcome — especially false positives/negatives, and actual print results for enclofit.
