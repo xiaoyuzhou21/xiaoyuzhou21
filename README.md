@@ -2,7 +2,7 @@
 
 平时就做点 AI 时代顺手的小工具，慢慢攒口碑。路子基本就一个：**动手之前，先检查一下**。
 
-动手之前，先检查一下。现在主要做 pipefit 和 unpackvet；其他小工具都收在 vetkit 一个入口里，照常能用、慢慢维护；enclofit 是个硬件玩具，纯好玩。
+动手之前，先检查一下。现在主要做 pipefit 和 unpackvet；其他小工具都收在 guardvet 一个入口里，照常能用、慢慢维护；enclofit 是个硬件玩具，纯好玩。
 
 ## ⭐ 主线：pipefit（all-in）
 
@@ -26,13 +26,13 @@
 |---|---|
 | [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | 智能体自动解压是个高危动作，解压之前先给压缩包做一次体检：路径穿越、链接逃逸、解压炸弹、文件名乱码。报了「没问题」也不等于绝对安全，这点得说清。 |
 
-## 统一入口：vetkit
+## 统一入口：guardvet
 
 以前散着的小工具现在都从这一个入口找：一个二进制、一个 MCP 服务器、一个路由 Skill，子命令转发给各工具，技能集合、工具清单、安装方法都在里面。各工具原仓都还在，照常可用；维护节奏放慢一点（周巡检），修 bug、收反馈都没问题。
 
-👉 [vetkit 统一入口](https://github.com/xiaoyuzhou21/vetkit)
+👉 [guardvet 统一入口](https://github.com/xiaoyuzhou21/guardvet)
 
-装它一句话：`curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit/main/install.sh | sh`，装完跑 `vetkit doctor` 看还缺哪些工具；也可以 `cargo install vetkit`。
+装它一句话：`curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/guardvet/main/install.sh | sh`，装完跑 `guardvet doctor` 看还缺哪些工具；也可以 `cargo install guardvet`。
 
 收在入口里的有：[sendvet](https://github.com/xiaoyuzhou21/sendvet)、[svgvet](https://github.com/xiaoyuzhou21/svgvet)、[mojivet](https://github.com/xiaoyuzhou21/mojivet)、[allowvet](https://github.com/xiaoyuzhou21/allowvet)、[ingestvet](https://github.com/xiaoyuzhou21/ingestvet)、[receiptvet](https://github.com/xiaoyuzhou21/receiptvet)、[probevet](https://github.com/xiaoyuzhou21/probevet)、[ctxscrub](https://github.com/xiaoyuzhou21/ctxscrub)、[coursevet](https://github.com/xiaoyuzhou21/coursevet)、[dioramafit](https://github.com/xiaoyuzhou21/dioramafit)、[routeposter](https://github.com/xiaoyuzhou21/routeposter)、[dragpic-studio](https://github.com/xiaoyuzhou21/dragpic-studio)、[metamop](https://github.com/xiaoyuzhou21/metamop)。
 
@@ -72,13 +72,13 @@ Or do it yourself: `cargo install pipefit`, or on macOS / Linux `curl -fsSL http
 |---|---|
 | [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | Agents extracting archives unattended is a high-risk move, so vet the archive first: path traversal, escaping links, zip bombs, GBK mojibake. "ok" is not a safety guarantee. |
 
-## One entry point: vetkit
+## One entry point: guardvet
 
 The smaller tools that used to be scattered around are now collected behind one entry point: one binary, one MCP server, one routing Skill, subcommands forwarding to each tool — skill bundle, tool index and install instructions included. Their original repos are still there and usable; maintenance is slower-paced (a weekly pass), bug fixes and feedback still welcome.
 
-👉 [vetkit entry point](https://github.com/xiaoyuzhou21/vetkit)
+👉 [guardvet entry point](https://github.com/xiaoyuzhou21/guardvet)
 
-One-liner install: `curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit/main/install.sh | sh`, then run `vetkit doctor` to see which tools are missing; or `cargo install vetkit`.
+One-liner install: `curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/guardvet/main/install.sh | sh`, then run `guardvet doctor` to see which tools are missing; or `cargo install guardvet`.
 
 Collected there: [sendvet](https://github.com/xiaoyuzhou21/sendvet), [svgvet](https://github.com/xiaoyuzhou21/svgvet), [mojivet](https://github.com/xiaoyuzhou21/mojivet), [allowvet](https://github.com/xiaoyuzhou21/allowvet), [ingestvet](https://github.com/xiaoyuzhou21/ingestvet), [receiptvet](https://github.com/xiaoyuzhou21/receiptvet), [probevet](https://github.com/xiaoyuzhou21/probevet), [ctxscrub](https://github.com/xiaoyuzhou21/ctxscrub), [coursevet](https://github.com/xiaoyuzhou21/coursevet), [dioramafit](https://github.com/xiaoyuzhou21/dioramafit), [routeposter](https://github.com/xiaoyuzhou21/routeposter), [dragpic-studio](https://github.com/xiaoyuzhou21/dragpic-studio), [metamop](https://github.com/xiaoyuzhou21/metamop).
 
