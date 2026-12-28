@@ -2,11 +2,11 @@
 
 平时就做点 AI 时代顺手的小工具，慢慢攒口碑。路子基本就一个：**动手之前，先检查一下**。
 
-现在精力基本 all-in 在一个项目上，其他的都是配角——该维护的维护、该好玩的好玩，不贪多。
+动手之前，先检查一下。现在主要做 pipefit 和 unpackvet；其他小工具都收在 vetkit 一个入口里，照常能用、慢慢维护；enclofit 是个硬件玩具，纯好玩。
 
-## ⭐ pipefit —— 现在的主线
+## ⭐ 主线：pipefit（all-in）
 
-**[pipefit](https://github.com/xiaoyuzhou21/pipefit) 是 Claude Code / Codex 技能包的 lint 工具：技能静默不触发前，先体检。**
+**[pipefit](https://github.com/xiaoyuzhou21/pipefit) 是 Claude Code / Codex 技能包的 lint 工具：技能静默不触发前，先体检。** 这是现在唯一 all-in 的主线，元工具，杠杆在这儿——一个工具帮一堆工具变好用。
 
 技能不触发比没技能更糟，而且宿主都是静默失效，你根本不知道坏在哪。pipefit 就干两件事：
 
@@ -20,30 +20,29 @@
 
 自己装也简单：`cargo install pipefit`，或 macOS / Linux 一行 `curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/pipefit/main/install.sh | sh`。零依赖单二进制，中英双语，MIT。
 
-## 配角们
-
-主线之外这些还在，只是精力先给 pipefit。
-
-**次推**
+## 主推：unpackvet
 
 | 项目 | 干嘛的 |
 |---|---|
 | [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | 智能体自动解压是个高危动作，解压之前先给压缩包做一次体检：路径穿越、链接逃逸、解压炸弹、文件名乱码。报了「没问题」也不等于绝对安全，这点得说清。 |
 
-**维护模式**（修 bug、收反馈都没问题，新功能先放一放）
+## 统一入口：vetkit
 
-| 项目 | 干嘛的 |
-|---|---|
-| [sendvet](https://github.com/xiaoyuzhou21/sendvet) | 文件发出去之前先体检一下，看看有没有藏着的东西。只告诉你藏在哪，不把敏感内容念出来。 |
-| [allowvet](https://github.com/xiaoyuzhou21/allowvet) | 拿一堆危险动作去试三家智能体的权限规则，看你的白名单会不声不响放行什么。先说好，模拟只是近似，别当真理。 |
+以前散着的小工具现在都从这一个入口找：一个二进制、一个 MCP 服务器、一个路由 Skill，子命令转发给各工具，技能集合、工具清单、安装方法都在里面。各工具原仓都还在，照常可用；维护节奏放慢一点（周巡检），修 bug、收反馈都没问题。
 
-**硬件玩具**（和主线没啥关系，纯属好玩）
+👉 [vetkit 统一入口](https://github.com/xiaoyuzhou21/vetkit)
+
+装它一句话：`curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit/main/install.sh | sh`，装完跑 `vetkit doctor` 看还缺哪些工具；也可以 `cargo install vetkit`。
+
+收在入口里的有：[sendvet](https://github.com/xiaoyuzhou21/sendvet)、[svgvet](https://github.com/xiaoyuzhou21/svgvet)、[mojivet](https://github.com/xiaoyuzhou21/mojivet)、[allowvet](https://github.com/xiaoyuzhou21/allowvet)、[ingestvet](https://github.com/xiaoyuzhou21/ingestvet)、[receiptvet](https://github.com/xiaoyuzhou21/receiptvet)、[probevet](https://github.com/xiaoyuzhou21/probevet)、[ctxscrub](https://github.com/xiaoyuzhou21/ctxscrub)、[coursevet](https://github.com/xiaoyuzhou21/coursevet)、[dioramafit](https://github.com/xiaoyuzhou21/dioramafit)、[routeposter](https://github.com/xiaoyuzhou21/routeposter)、[dragpic-studio](https://github.com/xiaoyuzhou21/dragpic-studio)、[metamop](https://github.com/xiaoyuzhou21/metamop)。
+
+## 硬件玩具：enclofit
+
+这个和上面的主线没啥关系，纯属好玩，单独放一块儿。
 
 | 项目 | 干嘛的 |
 |---|---|
 | [enclofit](https://github.com/xiaoyuzhou21/enclofit) | 填几个参数就生成电子外壳的模型文件，底盒加上盖，还附一份验收报告。切片验证过了，但还没真打印过，谁打了记得告诉我效果。 |
-
-**其他小工具**，一行带过，照常可用：[mojivet](https://github.com/xiaoyuzhou21/mojivet)（中文 CSV 体检）· [svgvet](https://github.com/xiaoyuzhou21/svgvet)（SVG 安全+质量审查）· [ingestvet](https://github.com/xiaoyuzhou21/ingestvet)（喂数据前打包出回执）· [receiptvet](https://github.com/xiaoyuzhou21/receiptvet)（确定性回执）· [probevet](https://github.com/xiaoyuzhou21/probevet)（有界探针执行）· [routeposter](https://github.com/xiaoyuzhou21/routeposter)（GPX 竖屏海报）· [dioramafit](https://github.com/xiaoyuzhou21/dioramafit)（种子生成微缩岛屿）· [vetkit-skills](https://github.com/xiaoyuzhou21/vetkit-skills)（上面这组工具的技能包集合）
 
 用着哪儿不对劲，欢迎去对应仓库提问题，尤其是误报、漏报这种真实反馈——那对我最有用。慢慢来，一点点把东西做好。
 
@@ -51,11 +50,11 @@
 
 ## Hi, I'm xiaoyuzhou21
 
-I make small, handy tools for the AI era, slowly building a reputation. Most of them share one idea: **check before you act**. Right now I'm basically all-in on one project; everything else is supporting cast.
+I make small, handy tools for the AI era, slowly building a reputation. Most of them share one idea: **check before you act**. My energy now goes mainly into pipefit and unpackvet; the rest live behind one entry point, still usable and maintained at a slower pace. Plus one hardware toy, just for fun. MIT-licensed, Chinese + English docs.
 
-## ⭐ pipefit — the main line
+## ⭐ Main line: pipefit (all-in)
 
-**[pipefit](https://github.com/xiaoyuzhou21/pipefit) lints Claude Code / Codex skill packs: check a skill before it silently never triggers.**
+**[pipefit](https://github.com/xiaoyuzhou21/pipefit) lints Claude Code / Codex skill packs: check a skill before it silently never triggers.** This is the one all-in main line — a meta-tool, so the leverage is here: one tool that helps many tools get better.
 
 - **Validate skill folders**: `pipefit skill validate ./my-skill` checks SKILL.md frontmatter, trigger descriptions, referenced files, dangerous instructions and context budget, with stable diagnostic codes; deterministic `pack` / `verify` for sharing, CI-ready.
 - **Listing visibility**: installed a skill/MCP but it never triggers? `pipefit describe check` simulates offline the listing Claude Code / Codex actually see — truncated, name-only or omitted descriptions, lost trigger words, and the per-turn MCP token bill. (This used to be the standalone descfit; it's now merged into pipefit and the old repo is archived.)
@@ -67,14 +66,28 @@ Install it with one sentence to your AI:
 
 Or do it yourself: `cargo install pipefit`, or on macOS / Linux `curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/pipefit/main/install.sh | sh`. Single zero-dependency binary, bilingual, MIT.
 
-## Supporting cast
+## Featured: unpackvet
 
-**Runner-up**: [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) — vet an archive before an agent extracts it (path traversal, escaping links, zip bombs, mojibake). "ok" is not a safety guarantee.
+| Project | What it does |
+|---|---|
+| [unpackvet](https://github.com/xiaoyuzhou21/unpackvet) | Agents extracting archives unattended is a high-risk move, so vet the archive first: path traversal, escaping links, zip bombs, GBK mojibake. "ok" is not a safety guarantee. |
 
-**Maintenance mode** (bug fixes and feedback welcome, new features on hold): [sendvet](https://github.com/xiaoyuzhou21/sendvet) — check Office files for hidden content before sending, locations only, never the sensitive values. [allowvet](https://github.com/xiaoyuzhou21/allowvet) — simulate dangerous commands against three agents' permission rules; simulation is an approximation.
+## One entry point: vetkit
 
-**Hardware toy** (unrelated, just for fun): [enclofit](https://github.com/xiaoyuzhou21/enclofit) — parametric electronics enclosure generator, STL base + lid plus an acceptance report. Slice-verified, not yet physically printed.
+The smaller tools that used to be scattered around are now collected behind one entry point: one binary, one MCP server, one routing Skill, subcommands forwarding to each tool — skill bundle, tool index and install instructions included. Their original repos are still there and usable; maintenance is slower-paced (a weekly pass), bug fixes and feedback still welcome.
 
-**Other small tools**, one line, all usable as-is: [mojivet](https://github.com/xiaoyuzhou21/mojivet) · [svgvet](https://github.com/xiaoyuzhou21/svgvet) · [ingestvet](https://github.com/xiaoyuzhou21/ingestvet) · [receiptvet](https://github.com/xiaoyuzhou21/receiptvet) · [probevet](https://github.com/xiaoyuzhou21/probevet) · [routeposter](https://github.com/xiaoyuzhou21/routeposter) · [dioramafit](https://github.com/xiaoyuzhou21/dioramafit) · [vetkit-skills](https://github.com/xiaoyuzhou21/vetkit-skills)
+👉 [vetkit entry point](https://github.com/xiaoyuzhou21/vetkit)
+
+One-liner install: `curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit/main/install.sh | sh`, then run `vetkit doctor` to see which tools are missing; or `cargo install vetkit`.
+
+Collected there: [sendvet](https://github.com/xiaoyuzhou21/sendvet), [svgvet](https://github.com/xiaoyuzhou21/svgvet), [mojivet](https://github.com/xiaoyuzhou21/mojivet), [allowvet](https://github.com/xiaoyuzhou21/allowvet), [ingestvet](https://github.com/xiaoyuzhou21/ingestvet), [receiptvet](https://github.com/xiaoyuzhou21/receiptvet), [probevet](https://github.com/xiaoyuzhou21/probevet), [ctxscrub](https://github.com/xiaoyuzhou21/ctxscrub), [coursevet](https://github.com/xiaoyuzhou21/coursevet), [dioramafit](https://github.com/xiaoyuzhou21/dioramafit), [routeposter](https://github.com/xiaoyuzhou21/routeposter), [dragpic-studio](https://github.com/xiaoyuzhou21/dragpic-studio), [metamop](https://github.com/xiaoyuzhou21/metamop).
+
+## Hardware toy: enclofit
+
+Nothing to do with the main line above — just for fun, so it gets its own corner.
+
+| Project | What it does |
+|---|---|
+| [enclofit](https://github.com/xiaoyuzhou21/enclofit) | Parametric electronics enclosure generator: JSON in, STL base + lid and an acceptance report out. Slice-verified, not yet physically printed. |
 
 Issues and real-world reports welcome — especially false positives/negatives, and actual print results for enclofit.
